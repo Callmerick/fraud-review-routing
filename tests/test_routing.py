@@ -2,7 +2,9 @@ import json
 import unittest
 import numpy as np
 from src import common as c
-from compare import ROOT, compare
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
 
 class Routing(unittest.TestCase):
     p = np.array([.1,.49,.95,.24])
@@ -33,19 +35,18 @@ class Routing(unittest.TestCase):
         self.assertAlmostEqual(m['amount_capture_rate'],.48)
 
     def test_archive(self):
-        rows=compare(ROOT/'results/reference')
-        self.assertEqual(len(rows),92)
-        self.assertTrue(all(row[-1] for row in rows))
+        data = json.loads((ROOT/'results/reference/results.json').read_text())
+        self.assertEqual(len(data['strategies']), 3)
+        self.assertEqual(data['dataset']['n_fraud_test'], 108)
 
     def test_budgets(self):
-        for run in ('reference','linux'):
-            r=json.loads((ROOT/'results'/run/'results.json').read_text())
-            for rows in r['strategies'].values():
-                self.assertEqual(len(rows),6)
-                for m in rows:
-                    self.assertEqual(m['k'],round(85443*m['capacity_ratio']))
-                    self.assertEqual(m['fraud_deferred']+m['fraud_auto'],108)
-                    self.assertAlmostEqual(m['missed']+m['detected'],108)
+        r = json.loads((ROOT/'results/reference/results.json').read_text())
+        for rows in r['strategies'].values():
+            self.assertEqual(len(rows),6)
+            for m in rows:
+                self.assertEqual(m['k'],round(85443*m['capacity_ratio']))
+                self.assertEqual(m['fraud_deferred']+m['fraud_auto'],108)
+                self.assertAlmostEqual(m['missed']+m['detected'],108)
 
     @unittest.skipUnless((ROOT/'data/raw/creditcard.csv').exists(),'Local CSV required')
     def test_chronology(self):

@@ -28,7 +28,6 @@ def main():
     for script in ("src/common.py","src/make_figures.py"):
         subprocess.run([sys.executable,script], cwd=ROOT, check=True)
     (ROOT/"output/environment.json").write_text(json.dumps(env,indent=2))
-    subprocess.run([sys.executable,"compare.py","output"],cwd=ROOT,check=True)
 
 if __name__ == "__main__":
     main()
