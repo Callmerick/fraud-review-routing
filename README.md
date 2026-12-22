@@ -42,15 +42,6 @@ Each run replaces the local files in `output/`. It leaves both archived director
 
 ## Reading the results
 
-| Article table | Row parameter in comparison.csv | Archive matches | Linux matches |
-|---|---|---:|---:|
-| 3 · Recall and expected missed frauds | Capacity fraction | 36/36 | 12/36 |
-| 4 · Cost at 5% capacity | Unit review cost | 25/25 | 15/25 |
-| 5 · Exposure versus recall | Amount weight | 15/15 | 9/15 |
-| 6 · Sensitivity at 5% capacity | Analyst sensitivity | 16/16 | 8/16 |
-
-The counts include related quantities and repeated baselines. They describe agreement at printed precision, not independent statistical tests. Table 6 is derived from the deferred counts. The reference files came from the supplied experiment archive. The article values in compare.py are comparison targets only. Training does not read them.
-
 The preferred S2 weight for expected amount capture changes from 0.25 (78.1%) to 0.50 (75.1%) among the five tested settings. At weight 0.25 the Linux value is 71.0%. Treat that choice as unresolved. Baseline average precision also changes from 0.80284 to 0.81032, so review-queue tie handling alone cannot explain the discrepancy. The archived classifier, ordered split identifiers and prediction vector would help isolate the difference.
 
 ## Methods and artifacts
