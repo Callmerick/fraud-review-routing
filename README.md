@@ -1,16 +1,45 @@
 # AI-Assisted Human Oversight in Credit-Card Fraud Detection
 
+![Python 3.12](https://img.shields.io/badge/Python-3.12-336791) ![XGBoost](https://img.shields.io/badge/Model-XGBoost-00796B) ![Study year](https://img.shields.io/badge/Study-2026-455A64)
+
 **A Comparative Evaluation of Review-Routing Strategies under Analyst-Capacity Constraints**
 
 Yinzhe Lu and Xi Chen · *Annals of Applied Sciences*, 7(1), 2026
 
-[Paper on Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=KvbWpxAAAAAJ&citation_for_view=KvbWpxAAAAAJ:d1gkVwhDpl0C) · [Study design](#study-design) · [How to run](#how-to-run) · [Study results](results/reference/results.csv)
+[Paper on Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=KvbWpxAAAAAJ&citation_for_view=KvbWpxAAAAAJ:d1gkVwhDpl0C) · [Quick start](#quick-start) · [Study design](#study-design) · [How to run](#how-to-run) · [Study results](results/reference/results.csv)
 
 If analysts can review only 5% of transactions, which cases should they see first? We study how the choice of a review queue changes both the number of frauds detected and the share of fraudulent transaction value captured.
+
+## Quick start
+
+From the repository root, use Python 3.12 to explore the published study.
+
+The demo reads the [archived aggregate results](results/reference/results.json) with the Python standard library. It requires no raw data or package installation. Change the three arguments to explore a different review budget, sensitivity or unit cost.
+
+```bash
+python demo.py --capacity 5 --sensitivity 0.8 --cost 0.02
+```
+
+Capacity is a percentage. Sensitivity is a fraction between 0 and 1. One missed fraud costs one unit. Total cost equals expected missed frauds plus the number of reviews multiplied by the unit review cost.
+
+At 5% capacity, the demo assigns **4,272 reviews** to each policy. For S1, the expected recall is **71.1%**. Try changing `--capacity` to 1 or 10 to see how staffing affects each queue.
 
 ## Study design
 
 We train one XGBoost classifier and give all three policies the same test transactions, scores and review budget. Only the rule for ranking transactions changes.
+
+```mermaid
+flowchart TD
+    A["284,807 transactions ordered by time"] --> B["Train on the first 199,364"]
+    B --> C["Score the remaining 85,443 with XGBoost"]
+    C --> D["S1 · Highest fraud score"]
+    C --> E["S2 · Score and amount ranks"]
+    C --> F["S3 · Closest to 0.5"]
+    D --> G["Apply the same review budget to each queue"]
+    E --> G
+    F --> G
+    G --> H["Estimate recall, cost and amount captured"]
+```
 
 | Policy | Which transactions enter the queue first? |
 |---|---|
@@ -45,21 +74,21 @@ The preferred queue depends on the objective. S1 detects more frauds by count. S
 
 ![Expected recall across six review budgets, with model-only and human-only baselines](results/reference/figures/fig2_recall_capacity.png)
 
+### Review costs
+
+At 5% capacity, all three queues incur the same review expense. Their cost differences come from missed frauds. The human-only baseline reviews every transaction, so its cost rises faster as the unit price increases.
+
+![Expected total cost by unit review cost at 5% capacity](results/reference/figures/fig3_cost.png)
+
+### Reproducibility
+
+The tables and figures above report the archived study results. Independent training runs produced some different values, including a change in which S2 amount weight captured the most fraudulent transaction value. The demo reads the archive directly. Training writes separate outputs to `output/`.
+
 ## How to run
 
-Run the commands from the directory containing this README using Python 3.12.
-
-### Explore the study results
-
-The demo reads the [archived aggregate results](results/reference/results.json) with the Python standard library. It requires no raw data or package installation. Change the three arguments to explore a different review budget, sensitivity or unit cost.
-
-```bash
-python demo.py --capacity 5 --sensitivity 0.8 --cost 0.02
-```
-
-Capacity is a percentage. Sensitivity is a fraction between 0 and 1. One missed fraud costs one unit. Total cost equals expected missed frauds plus the number of reviews multiplied by the unit review cost.
-
 ### Train the model and generate figures
+
+Use Python 3.12 from the repository root.
 
 1. Download the [ULB credit card fraud dataset](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud). Extract the file to `data/raw/creditcard.csv`. See [data preparation](data/README.md) for the schema and checksum.
 2. Create a virtual environment and activate it using the commands for your system.
@@ -95,7 +124,11 @@ The [experiment code](src/common.py) trains the classifier and evaluates each qu
 | `output/environment.json` | Software versions and input checksum |
 | `output/classifier.ubj` and `output/predictions.npz` | Local model and test-level data, excluded from version control |
 
-To check the routing rules, cost calculations and data split, use `python -m unittest discover -s tests -v`. The split check requires the CSV.
+To check the routing rules, cost calculations and data split, use `python -m unittest discover -s tests -v`. The split check requires the CSV. The [Routing checks workflow](.github/workflows/routing.yml) runs the demo and unit tests on relevant pull requests or by manual request. It skips the split check when the CSV is absent. It never trains the classifier.
+
+## Related research
+
+This study asks how to allocate review capacity after a model assigns fraud scores. Two companion papers examine how to [choose a temporal fraud model](https://doi.org/10.71222/86s10m02) and [monitor changes in fraud patterns](https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=KvbWpxAAAAAJ&citation_for_view=KvbWpxAAAAAJ:u-x6o8ySG0sC).
 
 ## Citation
 

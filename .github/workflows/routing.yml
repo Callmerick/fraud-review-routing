@@ -1,0 +1,33 @@
+name: Routing checks
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'demo.py'
+      - 'requirements.txt'
+      - 'results/reference/**'
+      - '.github/workflows/routing.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  routing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the archived demo without training
+        run: python demo.py --capacity 5 --sensitivity 0.8 --cost 0.02
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Check routing and archived metrics
+        run: python -m unittest discover -s tests -v
