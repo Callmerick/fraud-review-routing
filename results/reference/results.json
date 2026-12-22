@@ -1,0 +1,604 @@
+{
+  "dataset": {
+    "n_total": 284807,
+    "n_train": 199364,
+    "n_test": 85443,
+    "n_fraud_train": 384,
+    "n_fraud_test": 108,
+    "n_neg_test": 85335,
+    "fraud_rate_test": 0.0012640005617780275,
+    "features": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9",
+      "V10",
+      "V11",
+      "V12",
+      "V13",
+      "V14",
+      "V15",
+      "V16",
+      "V17",
+      "V18",
+      "V19",
+      "V20",
+      "V21",
+      "V22",
+      "V23",
+      "V24",
+      "V25",
+      "V26",
+      "V27",
+      "V28",
+      "Amount"
+    ]
+  },
+  "model": {
+    "auprc": 0.8028368778327188,
+    "auroc": 0.9819186474222509,
+    "tp": 82,
+    "fp": 19,
+    "fn": 26,
+    "tn": 85316,
+    "pure_model_detected": 82,
+    "pure_model_missed": 26,
+    "pure_human_detected": 86.4,
+    "pure_human_missed": 21.599999999999994
+  },
+  "alpha": 0.8,
+  "capacity_ratios": [
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "strategies": {
+    "S1_threshold": [
+      {
+        "n": 85443,
+        "k": 427,
+        "defer_ratio": 0.004997483702585349,
+        "n_fraud": 108,
+        "fraud_deferred": 90,
+        "fraud_auto": 18,
+        "detected": 72.0,
+        "missed": 36.0,
+        "recall": 0.6666666666666666,
+        "precision_auto_release": 0.9997882751482075,
+        "amount_deferred_fraud": 12706.020061869174,
+        "amount_capture_rate": 0.6978176073411374,
+        "capacity_ratio": 0.005
+      },
+      {
+        "n": 85443,
+        "k": 854,
+        "defer_ratio": 0.009994967405170698,
+        "n_fraud": 108,
+        "fraud_deferred": 94,
+        "fraud_auto": 14,
+        "detected": 75.2,
+        "missed": 32.8,
+        "recall": 0.6962962962962963,
+        "precision_auto_release": 0.9998344938467176,
+        "amount_deferred_fraud": 12729.300062317401,
+        "amount_capture_rate": 0.6990961504358736,
+        "capacity_ratio": 0.01
+      },
+      {
+        "n": 85443,
+        "k": 1709,
+        "defer_ratio": 0.02000163851924675,
+        "n_fraud": 108,
+        "fraud_deferred": 94,
+        "fraud_auto": 14,
+        "detected": 75.2,
+        "missed": 32.8,
+        "recall": 0.6962962962962963,
+        "precision_auto_release": 0.99983280387895,
+        "amount_deferred_fraud": 12729.300062317401,
+        "amount_capture_rate": 0.6990961504358736,
+        "capacity_ratio": 0.02
+      },
+      {
+        "n": 85443,
+        "k": 4272,
+        "defer_ratio": 0.0499982444436642,
+        "n_fraud": 108,
+        "fraud_deferred": 96,
+        "fraud_auto": 12,
+        "detected": 76.80000000000001,
+        "missed": 31.19999999999999,
+        "recall": 0.7111111111111112,
+        "precision_auto_release": 0.9998521639501793,
+        "amount_deferred_fraud": 13095.250074524432,
+        "amount_capture_rate": 0.7191942110938389,
+        "capacity_ratio": 0.05
+      },
+      {
+        "n": 85443,
+        "k": 8544,
+        "defer_ratio": 0.0999964888873284,
+        "n_fraud": 108,
+        "fraud_deferred": 99,
+        "fraud_auto": 9,
+        "detected": 79.2,
+        "missed": 28.799999999999997,
+        "recall": 0.7333333333333334,
+        "precision_auto_release": 0.999882963367534,
+        "amount_deferred_fraud": 14199.830064911395,
+        "amount_capture_rate": 0.7798580037098987,
+        "capacity_ratio": 0.1
+      },
+      {
+        "n": 85443,
+        "k": 17089,
+        "defer_ratio": 0.20000468148356215,
+        "n_fraud": 108,
+        "fraud_deferred": 106,
+        "fraud_auto": 2,
+        "detected": 84.80000000000001,
+        "missed": 23.19999999999999,
+        "recall": 0.7851851851851853,
+        "precision_auto_release": 0.9999707405565146,
+        "amount_deferred_fraud": 14457.070064861327,
+        "amount_capture_rate": 0.793985684951029,
+        "capacity_ratio": 0.2
+      }
+    ],
+    "S2_two_dim": [
+      {
+        "n": 85443,
+        "k": 427,
+        "defer_ratio": 0.004997483702585349,
+        "n_fraud": 108,
+        "fraud_deferred": 10,
+        "fraud_auto": 98,
+        "detected": 8.0,
+        "missed": 100.0,
+        "recall": 0.07407407407407407,
+        "precision_auto_release": 0.9988472758069069,
+        "amount_deferred_fraud": 8497.380065917969,
+        "amount_capture_rate": 0.4666781098561283,
+        "capacity_ratio": 0.005
+      },
+      {
+        "n": 85443,
+        "k": 854,
+        "defer_ratio": 0.009994967405170698,
+        "n_fraud": 108,
+        "fraud_deferred": 16,
+        "fraud_auto": 92,
+        "detected": 12.8,
+        "missed": 95.2,
+        "recall": 0.11851851851851852,
+        "precision_auto_release": 0.9989123881355731,
+        "amount_deferred_fraud": 10490.010070800781,
+        "amount_capture_rate": 0.5761138179340934,
+        "capacity_ratio": 0.01
+      },
+      {
+        "n": 85443,
+        "k": 1709,
+        "defer_ratio": 0.02000163851924675,
+        "n_fraud": 108,
+        "fraud_deferred": 21,
+        "fraud_auto": 87,
+        "detected": 16.8,
+        "missed": 91.2,
+        "recall": 0.15555555555555556,
+        "precision_auto_release": 0.9989609955334751,
+        "amount_deferred_fraud": 12512.780059814453,
+        "amount_capture_rate": 0.6872048210225405,
+        "capacity_ratio": 0.02
+      },
+      {
+        "n": 85443,
+        "k": 4272,
+        "defer_ratio": 0.0499982444436642,
+        "n_fraud": 108,
+        "fraud_deferred": 32,
+        "fraud_auto": 76,
+        "detected": 25.6,
+        "missed": 82.4,
+        "recall": 0.23703703703703705,
+        "precision_auto_release": 0.999063705017802,
+        "amount_deferred_fraud": 13853.070068359375,
+        "amount_capture_rate": 0.7608138632207992,
+        "capacity_ratio": 0.05
+      },
+      {
+        "n": 85443,
+        "k": 8544,
+        "defer_ratio": 0.0999964888873284,
+        "n_fraud": 108,
+        "fraud_deferred": 41,
+        "fraud_auto": 67,
+        "detected": 32.800000000000004,
+        "missed": 75.19999999999999,
+        "recall": 0.30370370370370375,
+        "precision_auto_release": 0.9991287272916423,
+        "amount_deferred_fraud": 14320.520069122314,
+        "amount_capture_rate": 0.7864863270997852,
+        "capacity_ratio": 0.1
+      },
+      {
+        "n": 85443,
+        "k": 17089,
+        "defer_ratio": 0.20000468148356215,
+        "n_fraud": 108,
+        "fraud_deferred": 45,
+        "fraud_auto": 63,
+        "detected": 36.0,
+        "missed": 72.0,
+        "recall": 0.3333333333333333,
+        "precision_auto_release": 0.9990783275302104,
+        "amount_deferred_fraud": 14415.220067024231,
+        "amount_capture_rate": 0.7916872732362896,
+        "capacity_ratio": 0.2
+      }
+    ],
+    "S3_ldt": [
+      {
+        "n": 85443,
+        "k": 427,
+        "defer_ratio": 0.004997483702585349,
+        "n_fraud": 108,
+        "fraud_deferred": 14,
+        "fraud_auto": 94,
+        "detected": 11.200000000000001,
+        "missed": 96.8,
+        "recall": 0.10370370370370371,
+        "precision_auto_release": 0.998894325773972,
+        "amount_deferred_fraud": 2493.919997692108,
+        "amount_capture_rate": 0.13696667227154583,
+        "capacity_ratio": 0.005
+      },
+      {
+        "n": 85443,
+        "k": 854,
+        "defer_ratio": 0.009994967405170698,
+        "n_fraud": 108,
+        "fraud_deferred": 18,
+        "fraud_auto": 90,
+        "detected": 14.4,
+        "missed": 93.6,
+        "recall": 0.13333333333333333,
+        "precision_auto_release": 0.9989360318717564,
+        "amount_deferred_fraud": 2634.5999989509583,
+        "amount_capture_rate": 0.14469285099636972,
+        "capacity_ratio": 0.01
+      },
+      {
+        "n": 85443,
+        "k": 1709,
+        "defer_ratio": 0.02000163851924675,
+        "n_fraud": 108,
+        "fraud_deferred": 24,
+        "fraud_auto": 84,
+        "detected": 19.200000000000003,
+        "missed": 88.8,
+        "recall": 0.1777777777777778,
+        "precision_auto_release": 0.9989968232737001,
+        "amount_deferred_fraud": 3408.4700224399567,
+        "amount_capture_rate": 0.18719397452321865,
+        "capacity_ratio": 0.02
+      },
+      {
+        "n": 85443,
+        "k": 4272,
+        "defer_ratio": 0.0499982444436642,
+        "n_fraud": 108,
+        "fraud_deferred": 31,
+        "fraud_auto": 77,
+        "detected": 24.8,
+        "missed": 83.2,
+        "recall": 0.22962962962962963,
+        "precision_auto_release": 0.9990513853469836,
+        "amount_deferred_fraud": 5200.080034255981,
+        "amount_capture_rate": 0.28558961734813376,
+        "capacity_ratio": 0.05
+      },
+      {
+        "n": 85443,
+        "k": 8544,
+        "defer_ratio": 0.0999964888873284,
+        "n_fraud": 108,
+        "fraud_deferred": 45,
+        "fraud_auto": 63,
+        "detected": 36.0,
+        "missed": 72.0,
+        "recall": 0.3333333333333333,
+        "precision_auto_release": 0.9991807435727382,
+        "amount_deferred_fraud": 6697.420030483976,
+        "amount_capture_rate": 0.36782388177210296,
+        "capacity_ratio": 0.1
+      },
+      {
+        "n": 85443,
+        "k": 17089,
+        "defer_ratio": 0.20000468148356215,
+        "n_fraud": 108,
+        "fraud_deferred": 75,
+        "fraud_auto": 33,
+        "detected": 60.0,
+        "missed": 48.0,
+        "recall": 0.5555555555555556,
+        "precision_auto_release": 0.9995172191824911,
+        "amount_deferred_fraud": 11706.420084903017,
+        "amount_capture_rate": 0.6429193417293825,
+        "capacity_ratio": 0.2
+      }
+    ]
+  },
+  "cost_sensitivity": {
+    "cost_ratios": [
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.5
+    ],
+    "curves": {
+      "S1_threshold": {
+        "metrics": {
+          "n": 85443,
+          "k": 4272,
+          "defer_ratio": 0.0499982444436642,
+          "n_fraud": 108,
+          "fraud_deferred": 96,
+          "fraud_auto": 12,
+          "detected": 76.80000000000001,
+          "missed": 31.19999999999999,
+          "recall": 0.7111111111111112,
+          "precision_auto_release": 0.9998521639501793,
+          "amount_deferred_fraud": 13095.250074524432,
+          "amount_capture_rate": 0.7191942110938389
+        },
+        "costs": {
+          "0.02": 116.63999999999999,
+          "0.05": 244.8,
+          "0.1": 458.40000000000003,
+          "0.2": 885.6000000000001,
+          "0.5": 2167.2
+        },
+        "optimal": {
+          "0.02": {
+            "capacity_ratio": 0.005,
+            "k": 427,
+            "cost": 44.54,
+            "recall": 0.6666666666666666,
+            "missed": 36.0,
+            "fraud_deferred": 90
+          },
+          "0.05": {
+            "capacity_ratio": 0.005,
+            "k": 427,
+            "cost": 57.35,
+            "recall": 0.6666666666666666,
+            "missed": 36.0,
+            "fraud_deferred": 90
+          },
+          "0.1": {
+            "capacity_ratio": 0.005,
+            "k": 427,
+            "cost": 78.7,
+            "recall": 0.6666666666666666,
+            "missed": 36.0,
+            "fraud_deferred": 90
+          },
+          "0.2": {
+            "capacity_ratio": 0.005,
+            "k": 427,
+            "cost": 121.4,
+            "recall": 0.6666666666666666,
+            "missed": 36.0,
+            "fraud_deferred": 90
+          },
+          "0.5": {
+            "capacity_ratio": 0.005,
+            "k": 427,
+            "cost": 249.5,
+            "recall": 0.6666666666666666,
+            "missed": 36.0,
+            "fraud_deferred": 90
+          }
+        }
+      },
+      "S2_two_dim": {
+        "metrics": {
+          "n": 85443,
+          "k": 4272,
+          "defer_ratio": 0.0499982444436642,
+          "n_fraud": 108,
+          "fraud_deferred": 32,
+          "fraud_auto": 76,
+          "detected": 25.6,
+          "missed": 82.4,
+          "recall": 0.23703703703703705,
+          "precision_auto_release": 0.999063705017802,
+          "amount_deferred_fraud": 13853.070068359375,
+          "amount_capture_rate": 0.7608138632207992
+        },
+        "costs": {
+          "0.02": 167.84,
+          "0.05": 296.0,
+          "0.1": 509.6,
+          "0.2": 936.8000000000001,
+          "0.5": 2218.4
+        },
+        "optimal": {
+          "0.02": {
+            "capacity_ratio": 0.005,
+            "k": 427,
+            "cost": 108.54,
+            "recall": 0.07407407407407407,
+            "missed": 100.0,
+            "fraud_deferred": 10
+          },
+          "0.05": {
+            "capacity_ratio": 0.005,
+            "k": 427,
+            "cost": 121.35,
+            "recall": 0.07407407407407407,
+            "missed": 100.0,
+            "fraud_deferred": 10
+          },
+          "0.1": {
+            "capacity_ratio": 0.005,
+            "k": 427,
+            "cost": 142.7,
+            "recall": 0.07407407407407407,
+            "missed": 100.0,
+            "fraud_deferred": 10
+          },
+          "0.2": {
+            "capacity_ratio": 0.005,
+            "k": 427,
+            "cost": 185.4,
+            "recall": 0.07407407407407407,
+            "missed": 100.0,
+            "fraud_deferred": 10
+          },
+          "0.5": {
+            "capacity_ratio": 0.005,
+            "k": 427,
+            "cost": 313.5,
+            "recall": 0.07407407407407407,
+            "missed": 100.0,
+            "fraud_deferred": 10
+          }
+        }
+      },
+      "S3_ldt": {
+        "metrics": {
+          "n": 85443,
+          "k": 4272,
+          "defer_ratio": 0.0499982444436642,
+          "n_fraud": 108,
+          "fraud_deferred": 31,
+          "fraud_auto": 77,
+          "detected": 24.8,
+          "missed": 83.2,
+          "recall": 0.22962962962962963,
+          "precision_auto_release": 0.9990513853469836,
+          "amount_deferred_fraud": 5200.080034255981,
+          "amount_capture_rate": 0.28558961734813376
+        },
+        "costs": {
+          "0.02": 168.64,
+          "0.05": 296.8,
+          "0.1": 510.40000000000003,
+          "0.2": 937.6000000000001,
+          "0.5": 2219.2
+        },
+        "optimal": {
+          "0.02": {
+            "capacity_ratio": 0.005,
+            "k": 427,
+            "cost": 105.34,
+            "recall": 0.10370370370370371,
+            "missed": 96.8,
+            "fraud_deferred": 14
+          },
+          "0.05": {
+            "capacity_ratio": 0.005,
+            "k": 427,
+            "cost": 118.15,
+            "recall": 0.10370370370370371,
+            "missed": 96.8,
+            "fraud_deferred": 14
+          },
+          "0.1": {
+            "capacity_ratio": 0.005,
+            "k": 427,
+            "cost": 139.5,
+            "recall": 0.10370370370370371,
+            "missed": 96.8,
+            "fraud_deferred": 14
+          },
+          "0.2": {
+            "capacity_ratio": 0.005,
+            "k": 427,
+            "cost": 182.2,
+            "recall": 0.10370370370370371,
+            "missed": 96.8,
+            "fraud_deferred": 14
+          },
+          "0.5": {
+            "capacity_ratio": 0.005,
+            "k": 427,
+            "cost": 310.3,
+            "recall": 0.10370370370370371,
+            "missed": 96.8,
+            "fraud_deferred": 14
+          }
+        }
+      },
+      "pure_model": {
+        "costs": {
+          "0.02": 26,
+          "0.05": 26,
+          "0.1": 26,
+          "0.2": 26,
+          "0.5": 26
+        }
+      },
+      "pure_human": {
+        "costs": {
+          "0.02": 1730.46,
+          "0.05": 4293.750000000001,
+          "0.1": 8565.900000000001,
+          "0.2": 17110.2,
+          "0.5": 42743.1
+        }
+      }
+    }
+  },
+  "robustness": {
+    "w_sweep": [
+      {
+        "w": 0.0,
+        "fraud_deferred": 96,
+        "recall": 0.7111111111111112,
+        "missed": 31.19999999999999,
+        "amount_capture_rate": 0.7191942110938389
+      },
+      {
+        "w": 0.25,
+        "fraud_deferred": 40,
+        "recall": 0.2962962962962963,
+        "missed": 76.0,
+        "amount_capture_rate": 0.7805269322857851
+      },
+      {
+        "w": 0.5,
+        "fraud_deferred": 32,
+        "recall": 0.23703703703703705,
+        "missed": 82.4,
+        "amount_capture_rate": 0.7608138632207992
+      },
+      {
+        "w": 0.75,
+        "fraud_deferred": 23,
+        "recall": 0.1703703703703704,
+        "missed": 89.6,
+        "amount_capture_rate": 0.7037248278693506
+      },
+      {
+        "w": 1.0,
+        "fraud_deferred": 12,
+        "recall": 0.0888888888888889,
+        "missed": 98.4,
+        "amount_capture_rate": 0.546583756658579
+      }
+    ]
+  }
+}

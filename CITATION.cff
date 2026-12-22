@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the related article when discussing the study."
+title: "Credit-card fraud review under limited analyst capacity"
+authors:
+  - family-names: Lu
+    given-names: Yinzhe
+  - family-names: Chen
+    given-names: Xi
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Lu
+      given-names: Yinzhe
+    - family-names: Chen
+      given-names: Xi
+  title: "AI-Assisted Human Oversight in Credit-Card Fraud Detection: A Comparative Evaluation of Review-Routing Strategies under Analyst-Capacity Constraints"
+  journal: "Annals of Applied Sciences"
+  volume: 7
+  issue: 1
+  year: 2026
